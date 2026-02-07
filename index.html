@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe4e1;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; font-size: 2rem; }
+        p { color: #555; font-size: 1.1rem; }
+
+        .buttons {
+            margin-top: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #btnSi {
+            background-color: #4caf50;
+            color: white;
+            margin-right: 10px;
+        }
+
+        #btnNo {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+
+        .mensaje-final {
+            display: none;
+            color: #d63384;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Estilo para los corazones flotantes */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="main-content">
+            <h1>¿Me perdonas? 🥺</h1>
+            <p>Sé que he cometido errores, pero de verdad <br> 
+               me importa mucho lo que tenemos. ¿Podemos empezar de nuevo?</p>
+            
+            <div class="buttons">
+                <button id="btnSi" onclick="aceptar()">Sí, te perdono</button>
+                <button id="btnNo" onmouseover="moverBoton()">No</button>
+            </div>
+        </div>
+
+        <div id="mensajeFinal" class="mensaje-final">
+            <h1>¡Gracias! ❤️</h1>
+            <p>Prometo que pondré todo de mi parte para que estemos bien.<br> Te quiero mucho.</p>
+        </div>
+    </div>
+
+    <script>
+        function moverBoton() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function aceptar() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('mensajeFinal').style.display = 'block';
+            lanzarCorazones();
+        }
+
+        function lanzarCorazones() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html> 
